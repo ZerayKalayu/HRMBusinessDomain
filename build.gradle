@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Use the JUnit BOM for dependency management
+    testImplementation platform('org.junit:junit-bom:5.9.1')
+
+    // Include only the necessary JUnit dependencies
+    testImplementation 'org.junit.jupiter:junit-jupiter' // This includes both the Jupiter API and engine
+    testImplementation 'org.junit.jupiter:junit-jupiter-engine' // You can also include this if needed for clarity
+
+    // Project Lombok dependencies
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    testCompileOnly 'org.projectlombok:lombok:1.18.30'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+    // Other dependencies
+    implementation 'jakarta.annotation:jakarta.annotation-api:2.1.1' // Updated to latest version
+}
+
+test {
+    useJUnitPlatform()
+}
